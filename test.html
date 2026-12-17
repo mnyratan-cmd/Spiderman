@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spider-Man 🕷️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    color: white;
+    background:
+      radial-gradient(circle at top, #174c91, transparent 50%),
+      linear-gradient(135deg, #050510, #16050b, #071b38);
+}
+
+.web {
+    position: absolute;
+    inset: 0;
+    opacity: 0.18;
+    pointer-events: none;
+    background-image:
+      repeating-radial-gradient(
+        circle at center,
+        transparent 0 35px,
+        #b8dfff 36px 37px,
+        transparent 38px 55px
+      );
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 420px;
+    padding: 35px 25px;
+    border: 2px solid #e62429;
+    border-radius: 25px;
+    background: rgba(5, 12, 30, 0.88);
+    box-shadow: 0 0 25px #e62429,
+                0 0 50px #1265cf;
+}
+
+.spider {
+    font-size: 85px;
+    animation: swing 3s infinite ease-in-out;
+}
+
+h1 {
+    margin: 18px 0;
+    font-size: 32px;
+    color: #ff3434;
+    text-shadow: 0 0 15px red;
+}
+
+p {
+    line-height: 1.8;
+    color: #dceaff;
+}
+
+button {
+    margin-top: 25px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    background: linear-gradient(90deg, #e62429, #1265cf);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #e62429;
+}
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    bottom: -40px;
+    animation: rise 7s linear forwards;
+}
+
+@keyframes swing {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg) translateY(-12px); }
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="web"></div>
+<div id="particles"></div>
+
+<div class="container">
+
+    <div class="spider">🕷️</div>
+
+    <h1 id="title">SPIDER-MAN</h1>
+
+    <p id="message">
+        With great power comes great responsibility.
+        <br><br>
+        Your Friendly Neighborhood Spider-Man ❤️
+    </p>
+
+    <button onclick="changeMessage()">
+        Activate Spider Power 🕸️
+    </button>
+
+</div>
+
+<script>
+
+let active = false;
+
+function changeMessage() {
+    active = !active;
+
+    if (active) {
+        document.getElementById("title").innerHTML =
+            "SPIDER POWER! 🔥";
+
+        document.getElementById("message").innerHTML =
+            "The city needs a hero! 🕷️<br><br>Be brave. Never give up. ❤️";
+    } else {
+        document.getElementById("title").innerHTML =
+            "SPIDER-MAN";
+
+        document.getElementById("message").innerHTML =
+            "With great power comes great responsibility.<br><br>Your Friendly Neighborhood Spider-Man ❤️";
+    }
+}
+
+function createParticle() {
+    const p = document.createElement("div");
+
+    p.className = "particle";
+    p.innerHTML = Math.random() > 0.5 ? "🕷️" : "🕸️";
+
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.fontSize = (15 + Math.random() * 20) + "px";
+    p.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.getElementById("particles").appendChild(p);
+
+    setTimeout(() => p.remove(), 9000);
+}
+
+setInterval(createParticle, 500);
+
+</script>
+
+</body>
+</html>
